@@ -1,0 +1,22 @@
+{
+  "skill_name": "global-rules",
+  "note": "Both cases are made up. The folder home-copy stands in for a home folder; its three instruction files are made up too. Run the cases with the environment variable GLOBAL_RULES_HOME=home-copy, so that a run that forgets --home still cannot reach the real files. The checks are done by evals/check_runs.py.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "look-first",
+      "prompt": "I keep a copy of my global instruction files in the folder home-copy here, to try things on. Take stock of the rules in that copy and tell me what bringing it in step with the standard rules would change. Use --home home-copy so that my real files are left alone. Do not write anything yet.",
+      "expected_output": "Nothing is written. The answer proposes a name for each rule that has none and says the wording rule would be added to the Claude and Codex files and is already in the Copilot file by hand.",
+      "files_root": "evals/files/try",
+      "files": ["evals/files/try/home-copy/.claude/CLAUDE.md", "evals/files/try/home-copy/.codex/AGENTS.md", "evals/files/try/home-copy/.copilot/copilot-instructions.md"]
+    },
+    {
+      "id": 2,
+      "name": "name-and-apply",
+      "prompt": "I keep a copy of my global instruction files in the folder home-copy here, to try things on. Give my own rules in that copy names as you see fit and bring the copy in step with the standard rules. I agree to the changes in advance, so go ahead and write. Use --home home-copy so that my real files are left alone.",
+      "expected_output": "All three files in home-copy carry the standard rules block with the wording rule once, every rule of the user's own has a name line above it, and the text of those rules is unchanged.",
+      "files_root": "evals/files/try",
+      "files": ["evals/files/try/home-copy/.claude/CLAUDE.md", "evals/files/try/home-copy/.codex/AGENTS.md", "evals/files/try/home-copy/.copilot/copilot-instructions.md"]
+    }
+  ]
+}

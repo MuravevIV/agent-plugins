@@ -19,6 +19,8 @@ OpenCode command line. Read a skill before you use it.
 | Plugin | Skill | What it is |
 |---|---|---|
 | `core` | `make-skill` | Making a skill, turning a finished session or an existing thing into one, and testing whether a skill helps. A fork of Anthropic's `skill-creator` with house rules added |
+| `core` | `phrases` | Procedures the user starts by saying a set phrase, kept in one skill so that each phrase does not need a skill of its own |
+| `core` | `global-rules` | Keeping the user's global instruction files for Claude Code, Codex and Copilot in step with one list of standard rules, and giving every rule in them a plain name. Loaded by name only. Comes with `scripts/sync_rules.py` |
 | `protocol` | `triad` | A way of working for a session: one strong model manages, cheaper models do written-out work, a model from another family grades and reviews |
 | `protocol` | `trail` | A way of working for ticketed work: every change has a ticket, a local commit and a wiki page that point at each other |
 | `tool` | `plane` | Reaching a Plane tracker. Comes with `scripts/plane.py`, so no MCP server is needed |
@@ -123,6 +125,7 @@ python -m unittest discover -s tests/make-skill
 python -m unittest discover -s tests/tools
 python -m unittest discover -s tests/tool-plane
 python -m unittest discover -s tests/tool-bookstack
+python -m unittest discover -s tests/core-global-rules
 ```
 
 On Windows, set `PYTHONUTF8=1` first. Every script is tested against a
